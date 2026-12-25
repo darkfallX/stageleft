@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --canvas: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #f0ece3;
+  --hairline: #e2ddd2;
+  --hairline-strong: #cfc8b8;
+  --ink: #161614;
+  --ink-secondary: #47443d;
+  --ink-muted: #6b665c;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-tint: #eff6ff;
+  --accent-border: #bfdbfe;
+  --safe: #15803d;
+  --safe-tint: #ecfdf5;
+  --safe-border: #bbf7d0;
+  --conflict: #b91c1c;
+  --conflict-tint: #fef2f2;
+  --conflict-border: #fecaca;
+  --pending: #b45309;
+  --pending-tint: #fffbeb;
+  --pending-border: #fde68a;
+  --ease-stage: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+button,
+input,
+select {
+  transition-timing-function: var(--ease-stage);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
