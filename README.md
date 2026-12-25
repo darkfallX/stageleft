@@ -4,6 +4,8 @@
 
 StageLeft resolves last-minute presentation timing conflicts with minimum-displacement schedule rotations, negotiates slot offers privately over email via **Agentboxd**, and recalculates automatically when a presenter replies **NO** — all without requiring any student to disclose personal reasons (commuter trains, shift work, caregiving, or religious observances).
 
+![StageLeft desktop cue sheet after Jo declines 6:40 PM and the solver recalculates the 4-person optimal rotation](./docs/screenshots/desktop-recovery.png)
+
 ## The Problem
 
 A finalist's pitch starts at **6:40 PM**, her last weekday train leaves Union Station at **6:45 PM** (GO Transit Route 61, Trip 5329), and she needs to finish by **6:25 PM**. Only the **6:10 PM** slot works, but Eli holds **6:10 PM** and has a **6:30 PM** cutoff. A direct swap fails.
