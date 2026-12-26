@@ -9,6 +9,11 @@ export { evaluateDirectSwap } from "./directSwap";
 export { solveHungarian } from "./hungarian";
 export { runExhaustiveAudit } from "./exhaustive";
 export { findHallWitness, computeRescues } from "./hall";
+export {
+  parseScheduleCsv,
+  exportScheduleCsv,
+  UNSEEN_CAMPUS_CSV,
+} from "./csv";
 
 export function solveSchedule(
   presenters: Presenter[],

@@ -6,6 +6,7 @@ import {
   ArrowLeftRight,
   Check,
   Clock,
+  FileSpreadsheet,
   Lock,
   Minus,
   Plus,
@@ -43,6 +44,8 @@ interface CueSheetProps {
   onTrySwapWith: (targetPresenterId: string) => void;
   onRecalculateBroken: () => void;
   onOpenPublicExport: () => void;
+  onOpenImportModal: () => void;
+  isCustomSchedule: boolean;
   conflictPresenterId?: string;
 }
 
@@ -65,6 +68,8 @@ export function CueSheet({
   onTrySwapWith,
   onRecalculateBroken,
   onOpenPublicExport,
+  onOpenImportModal,
+  isCustomSchedule,
   conflictPresenterId,
 }: CueSheetProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -112,6 +117,16 @@ export function CueSheet({
         </div>
 
         <div className="flex items-center gap-2">
+          {!publicView && (
+            <button
+              type="button"
+              onClick={onOpenImportModal}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-[#CFC8B8] bg-[#FFFFFF] px-2.5 py-1 text-[12px] font-medium text-[#161614] hover:border-[#161614] hover:bg-[#F7F5F0]"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5 text-[#1D4ED8]" />
+              <span>Import CSV</span>
+            </button>
+          )}
           {publicView ? (
             <button
               type="button"
@@ -518,7 +533,9 @@ export function CueSheet({
         <span>
           {publicView
             ? "Privacy shield active: zero personal windows or reasons included."
-            : "Illustrative student showcase · Toronto weekday · GO Transit Route 61 (6:45 PM Union)."}
+            : isCustomSchedule
+              ? "Custom imported schedule · Solved locally in your browser."
+              : "Illustrative student showcase · Toronto weekday · GO Transit Route 61 (6:45 PM Union)."}
         </span>
         <span className="font-mono-tabular text-[#6B665C]">
           Ends {slots[slots.length - 1] ? formatTime12(slots[slots.length - 1].endMin) : ""}

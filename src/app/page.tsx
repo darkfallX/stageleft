@@ -5,6 +5,7 @@ import { ArrowLeftRight, ArrowUpDown, RotateCcw } from "lucide-react";
 import { ConflictRescuePanel } from "@/components/ConflictRescuePanel";
 import { CueSheet } from "@/components/CueSheet";
 import { HeaderBar } from "@/components/HeaderBar";
+import { ImportLineupModal } from "@/components/ImportLineupModal";
 import { MathProofPanel } from "@/components/MathProofPanel";
 import { OfferThreadPanel } from "@/components/OfferThreadPanel";
 import { PublicLineupModal } from "@/components/PublicLineupModal";
@@ -80,6 +81,11 @@ export default function StageLeftPage() {
 
   const [publicView, setPublicView] = useState<boolean>(false);
   const [exportModalOpen, setExportModalOpen] = useState<boolean>(false);
+  const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
+  const [customMeta, setCustomMeta] = useState<{
+    name: string;
+    conflictPresenterId?: string;
+  } | null>(null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>("offers");
   const [mobilePane, setMobilePane] = useState<MobilePane>("cue");
   const [editingPresenterId, setEditingPresenterId] = useState<string | null>(
@@ -146,7 +152,31 @@ export default function StageLeftPage() {
     setDirectSwapState(null);
     setEditingPresenterId(null);
     setPublicView(false);
+    setCustomMeta(null);
     setInspectorTab(preset.id === "impossible-8" ? "rescue" : "offers");
+  };
+
+  const handleApplyCustomSchedule = (payload: {
+    name: string;
+    slots: TimeSlot[];
+    presenters: Presenter[];
+    conflictPresenterId?: string;
+  }) => {
+    setCustomMeta({
+      name: payload.name,
+      conflictPresenterId: payload.conflictPresenterId,
+    });
+    setSlots(payload.slots);
+    setPresenters(payload.presenters);
+    setExclusions([]);
+    setStagePhase("original");
+    setRoundNumber(1);
+    setDisplayedSlotToPresenter(payload.presenters.map((_, i) => i));
+    setOffers([]);
+    setDirectSwapState(null);
+    setEditingPresenterId(null);
+    setPublicView(false);
+    setInspectorTab("offers");
   };
 
   const handleReset = () => {
@@ -154,7 +184,10 @@ export default function StageLeftPage() {
   };
 
   const handleTryDirectSwap = (targetPresenterId?: string) => {
-    const conflictId = activePreset.initialConflictPresenterId ?? presenters[0]?.id;
+    const conflictId =
+      customMeta?.conflictPresenterId ??
+      activePreset.initialConflictPresenterId ??
+      presenters[0]?.id;
     const swapWithId =
       targetPresenterId ??
       activePreset.suggestedTrySwapWithId ??
@@ -606,7 +639,9 @@ export default function StageLeftPage() {
               Fix a lineup without asking why.
             </h1>
             <p className="mt-1 text-[14px] text-[#5F5B52]">
-              {activePreset.description}
+              {customMeta
+                ? `${customMeta.name} · Paste any CSV or adjust cutoffs to test minimum rotations live.`
+                : activePreset.description}
             </p>
           </div>
 
@@ -703,7 +738,13 @@ export default function StageLeftPage() {
               onTrySwapWith={handleTryDirectSwap}
               onRecalculateBroken={handleRecalculateBroken}
               onOpenPublicExport={() => setExportModalOpen(true)}
-              conflictPresenterId={activePreset.initialConflictPresenterId}
+              onOpenImportModal={() => setImportModalOpen(true)}
+              isCustomSchedule={Boolean(customMeta)}
+              conflictPresenterId={
+                customMeta
+                  ? customMeta.conflictPresenterId
+                  : activePreset.initialConflictPresenterId
+              }
             />
           </div>
 
@@ -827,7 +868,15 @@ export default function StageLeftPage() {
         slots={slots}
         presenters={presenters}
         slotToPresenter={displayedSlotToPresenter}
-        scenarioName={activePreset.name}
+        scenarioName={customMeta?.name ?? activePreset.name}
+      />
+
+      <ImportLineupModal
+        open={importModalOpen}
+        onClose={() => setImportModalOpen(false)}
+        slots={slots}
+        presenters={presenters}
+        onApplyCustomSchedule={handleApplyCustomSchedule}
       />
     </div>
   );

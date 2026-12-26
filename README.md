@@ -19,6 +19,7 @@ StageLeft computes the provably smallest rotation (`Maya -> 6:10`, `Eli -> 6:20`
   - `exhaustive.ts`: Live exact permutation verifier for $n \le 9$ computing `40,320` arrangements, valid counts, and tie-break alternatives directly in the browser.
   - `hall.ts`: Maximum bipartite matching + alternating-tree **Hall's Marriage Theorem** conflict witness when 0 valid schedules exist, paired with 1-click minimum-relaxation organizer rescues (`shift start`, `shorten slots`, `relax cutoff`).
   - `directSwap.ts`: Deterministic 2-person swap validator powering the interactive direct-swap challenge.
+  - `csv.ts`: Strict CSV parser/exporter (`presenter,original_start,original_end,available_from,must_finish_by`) plus inline presenter addition so organizers can load any unseen event live.
 - **Agentboxd Email Negotiation (`src/app/api/agentboxd/` + `src/lib/agentboxd/`):**
   - Server-only `AGENTBOXD_API_KEY` boundary (`POST /v1/inboxes`, `POST /v1/inboxes/{id}/messages/send`, inbound polling).
   - Strict `[StageLeft #<offerId>]` + sender correlation and deterministic `YES` / `NO` / `needs_review` parser (no LLM guessing).
