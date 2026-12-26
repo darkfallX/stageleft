@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, FileSpreadsheet, Plus, Upload, X } from "lucide-react";
 import { UNSEEN_CAMPUS_CSV, parseScheduleCsv } from "@/lib/solver/csv";
 import {
   Presenter,
   TimeSlot,
+  formatTime12,
   formatTime24,
   parseTime24,
 } from "@/lib/solver/types";
@@ -48,6 +49,13 @@ export function ImportLineupModal({
   const [newMustFinish, setNewMustFinish] = useState<string>(
     formatTime24(nextEnd),
   );
+
+  // Keep time defaults synchronized when switching presets or loading a custom CSV
+  useEffect(() => {
+    if (!open) return;
+    setNewAvailFrom(formatTime24(slots[0]?.startMin ?? parseTime24("18:10")));
+    setNewMustFinish(formatTime24(nextEnd));
+  }, [open, slots, nextEnd]);
 
   if (!open) return null;
 
@@ -289,7 +297,7 @@ export function ImportLineupModal({
               <p className="text-[13px] text-[#5F5B52]">
                 Appends one presenter in the next slot (
                 <span className="font-mono-tabular font-medium text-[#161614]">
-                  {formatTime24(nextStart)} to {formatTime24(nextEnd)}
+                  {formatTime12(nextStart)} to {formatTime12(nextEnd)}
                 </span>
                 ) with their private availability window. No personal reason
                 field is collected.
